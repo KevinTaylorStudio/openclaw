@@ -207,7 +207,7 @@ The **Session** section saves the **Default session** for this Gateway in this b
 
 The Control UI picks a language from your browser locale. Override it in **Settings → Appearance → Language**.
 
-- Supported locales: `en`, `ar`, `ca`, `de`, `es`, `fa`, `fr`, `hi`, `id`, `it`, `ja-JP`, `ko`, `nl`, `pl`, `pt-BR`, `ru`, `sv`, `th`, `tr`, `uk`, `vi`, `zh-CN`, `zh-TW`
+- Supported locales: `en`, `ar`, `ca`, `de`, `es`, `fa`, `fr`, `hi`, `hu`, `id`, `it`, `ja-JP`, `ko`, `nl`, `pl`, `pt-BR`, `ru`, `sv`, `th`, `tr`, `uk`, `vi`, `zh-CN`, `zh-TW`
 - The choice is saved in the browser. New agents use the selected language for their greeting; existing messages are not translated.
 - Missing translations fall back to English.
 
