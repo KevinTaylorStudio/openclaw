@@ -768,5 +768,40 @@
     "sandboxAsked": "OpenClaw hi està treballant al xat que hi ha al costat d'aquesta pàgina. Quan hagi acabat, torna-ho a comprovar per convidar persones amb aquest rol.",
     "sandboxAskFailed": "No s'ha pogut iniciar un xat amb OpenClaw. Torna-ho a provar.",
     "sandboxCheckAgain": "Torna-ho a comprovar"
+  },
+  "hu": {
+    "role": "Szerepkör",
+    "administrator": "Rendszergazdai hozzáférés",
+    "noAdministrator": "Nincs rendszergazdai hozzáférés",
+    "sessions": {
+      "none": "Nincs hozzáférés mások munkameneteihez",
+      "view": "Mások munkameneteinek megtekintése",
+      "suggest": "Mások munkameneteinek megtekintése és módosítások javaslása",
+      "write": "Mások munkameneteinek megtekintése és módosítása"
+    },
+    "sandboxRequired": "Sandbox szükséges",
+    "sandboxInherited": "A sandbox az ügynök beállításait követi",
+    "sandboxNotReady": "Sandbox szükséges · még nincs beállítva",
+    "sandboxNeeded": "A(z) {role} szerepkörhöz sandbox szükséges.",
+    "sandboxEngineUnavailable": "A(z) {engine} nem fut a claw-t futtató számítógépen.",
+    "sandboxImageMissing": "A sandboxa még nincs telepítve ezen a claw-n.",
+    "sandboxAskBody": "Az OpenClaw be tudja ezt állítani neked.",
+    "sandboxAsk": "Kérd meg az OpenClaw-t a beállításra",
+    "sandboxAsked": "Az OpenClaw dolgozik rajta az oldal melletti csevegésben. Ha elkészült, ellenőrizd újra, hogy meghívhass személyeket ezzel a szerepkörrel.",
+    "sandboxAskFailed": "Nem sikerült csevegést indítani az OpenClaw-val. Próbáld újra.",
+    "sandboxCheckAgain": "Újraellenőrzés",
+    "noRoles": "Nincsenek szerepkörök megadva ezen a claw-n. Adj hozzá egy szerepkört a gateway.roles.definitions alatt, mielőtt meghívnál valakit.",
+    "invalidRoleName": "Nem érhető el a tagok számára: használj 1–64 kisbetűt, számot, - vagy _ karaktert, betűvel kezdve. Nevezd át ezt a szerepkört a konfigurációban.",
+    "noUsableRoles": "Egyetlen szerepkör sem rendelkezik érvényes tagszerepkör-névvel. Használj 1–64 kisbetűt, számjegyet, - vagy _ karaktert, betűvel kezdve a gateway.roles.definitions beállításban.",
+    "adminConfirm": "A(z) {role} szerepkör adminisztrátori hozzáféréssel rendelkezik. Az adminisztrátorok módosíthatják a Gateway beállításait, kezelhetik az eszközöket és jóváhagyásokat, valamint hozzáférhetnek a csatlakoztatott szolgáltatásokhoz. Csak olyasvalakit hívj meg, akiben megbízol ezzel a claw-val kapcsolatban.",
+    "adminInvite": "Adminisztrátori meghívás megerősítése",
+    "cancel": "Mégse",
+    "changeRole": "Szerepkör módosítása",
+    "saveRole": "Szerepkör mentése",
+    "saveAdminRole": "Adminisztrátori szerepkör megerősítése",
+    "roleChanged": "A szerepkör módosult. Az eszközei az új hozzáféréssel csatlakoznak újra.",
+    "blocked": "Letiltva",
+    "undefinedRole": "A(z) {role} szerepkör nincs definiálva ezen a claw-n. Válassz egy másik szerepkört a hozzáférés visszaállításához.",
+    "yourRole": "A te szerepköröd: {role}"
   }
 }

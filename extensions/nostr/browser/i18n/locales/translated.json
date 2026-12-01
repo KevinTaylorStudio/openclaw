@@ -1648,5 +1648,79 @@
         "readOnlyProfile": "Necessites accés d'administrador per editar aquest perfil."
       }
     }
+  },
+  "hu": {
+    "common": {
+      "cancel": "Mégse",
+      "configured": "Konfigurálva",
+      "hideAdvanced": "Speciális elrejtése",
+      "importFromRelays": "Importálás relay-ekből",
+      "importing": "Importálás…",
+      "lastStart": "Legutóbbi indítás",
+      "na": "n/a",
+      "no": "Nem",
+      "publicKey": "Nyilvános kulcs",
+      "refresh": "Frissítés",
+      "running": "Fut",
+      "saveAndPublish": "Mentés és közzététel",
+      "saving": "Mentés…",
+      "showAdvanced": "Speciális megjelenítése",
+      "unsavedChanges": "Nem mentett módosításaid vannak",
+      "yes": "Igen"
+    },
+    "channels": {
+      "lastError": "Legutóbbi hiba",
+      "nostr": {
+        "title": "Nostr",
+        "subtitle": "Decentralizált közvetlen üzenetek Nostr relay-eken keresztül (NIP-04).",
+        "profile": "Profil",
+        "editProfile": "Profil szerkesztése",
+        "profilePicture": "Profilkép",
+        "setupProfile": "Állítsd be a Nostr-t profil hozzáadásához vagy szerkesztéséhez.",
+        "readOnlyProfile": "A profil szerkesztéséhez adminisztrátori hozzáférés szükséges.",
+        "noProfileHint": "Kattints a „Profil szerkesztése” gombra a neved, leírásod és profilképed hozzáadásához.",
+        "name": "Név",
+        "displayName": "Megjelenített név",
+        "about": "Névjegy",
+        "advanced": "Haladó",
+        "profilePicturePreview": "Profilkép előnézete",
+        "account": "Fiók",
+        "username": "Felhasználónév",
+        "usernameHelp": "Rövid felhasználónév (pl. satoshi)",
+        "bio": "Bemutatkozás",
+        "bioPlaceholder": "Írj magadról néhány szót…",
+        "bioHelp": "Rövid bemutatkozás vagy leírás",
+        "displayNameHelp": "A teljes megjelenített neved",
+        "avatarUrl": "Profilkép URL-je",
+        "avatarHelp": "HTTPS URL a profilképedhez",
+        "bannerUrl": "Borítókép URL-je",
+        "bannerHelp": "Egy borítókép HTTPS-alapú URL-címe",
+        "website": "Weboldal",
+        "websiteHelp": "A személyes weboldalad",
+        "nip05Identifier": "NIP-05 azonosító",
+        "nip05Help": "Ellenőrizhető azonosító (pl. te@domain.com)",
+        "lightningAddress": "Lightning-cím",
+        "lightningHelp": "Lightning-cím borravalókhoz (LUD-16)",
+        "placeholders": {
+          "username": "satoshi",
+          "displayName": "Satoshi Nakamoto",
+          "avatarUrl": "https://example.com/avatar.jpg",
+          "bannerUrl": "https://example.com/banner.jpg",
+          "website": "https://example.com",
+          "nip05": "you@example.com",
+          "lightningAddress": "you@getalby.com"
+        },
+        "notices": {
+          "timeout": "A kérés időtúllépés miatt megszakadt 30 másodperc után; lehetséges, hogy a szerver mégis alkalmazta a módosítást — ellenőrizd a profilt, mielőtt újrapróbálod.",
+          "operationFailed": "{prefix}: {error}",
+          "updateFailed": "A profil frissítése sikertelen",
+          "publishFailed": "A profil közzététele sikertelen minden relayen.",
+          "published": "Profil közzétéve a relayeken.",
+          "importFailed": "A profil importálása sikertelen",
+          "importedFromRelays": "Profil importálva a relékről. Ellenőrizd és tedd közzé.",
+          "imported": "Profil importálva. Ellenőrizd és tedd közzé."
+        }
+      }
+    }
   }
 }
