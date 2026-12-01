@@ -746,5 +746,39 @@
         "logoutConfirmMessage": "Tancar la sessió del compte {accountId} atura el seu procés d'escolta i elimina les seves credencials desades."
       }
     }
+  },
+  "hu": {
+    "common": {
+      "configured": "Konfigurálva",
+      "linked": "Összekapcsolva",
+      "running": "Fut",
+      "connected": "Csatlakozva",
+      "details": "Részletek",
+      "lastConnect": "Utolsó csatlakozás",
+      "lastMessage": "Utolsó üzenet",
+      "authAge": "Hitelesítés kora",
+      "na": "n/a",
+      "yes": "Igen",
+      "no": "Nem",
+      "relink": "Újrakapcsolás",
+      "working": "Folyamatban",
+      "showQr": "QR-kód megjelenítése",
+      "waitForScan": "Várakozás beolvasásra",
+      "logout": "Kijelentkezés",
+      "refresh": "Frissítés"
+    },
+    "channels": {
+      "lastError": "Utolsó hiba",
+      "setup": {
+        "whatsappQrAlt": "WhatsApp QR-kód"
+      },
+      "whatsapp": {
+        "title": "WhatsApp",
+        "subtitle": "Kapcsold össze a WhatsApp Webet, és kövesd a kapcsolat állapotát.",
+        "phoneNumber": "Telefonszám",
+        "logoutConfirmTitle": "Kijelentkezel a(z) {accountId} WhatsApp-fiókból?",
+        "logoutConfirmMessage": "A(z) {accountId} fiókból való kijelentkezés leállítja a figyelőt, és törli a mentett hitelesítő adatokat."
+      }
+    }
   }
 }

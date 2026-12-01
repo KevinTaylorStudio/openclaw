@@ -2440,5 +2440,101 @@
         }
       }
     }
+  },
+  "hu": {
+    "common": {
+      "loading": "Betöltés…",
+      "enabled": "Bekapcsolva",
+      "disabled": "Kikapcsolva",
+      "na": "n/a",
+      "unknown": "Ismeretlen"
+    },
+    "memoryPage": {
+      "memories": {
+        "searchLabel": "Memória keresése",
+        "searchPlaceholder": "Keresés az ügynök memóriájában",
+        "searchButton": "Keresés",
+        "idle": "Keress személyre, projektre, döntésre vagy bármi másra, amire ez az ügynök emlékszik.",
+        "searching": "Keresés a memóriában…",
+        "resultOne": "{count} találat",
+        "results": "{count} találat",
+        "empty": "Nincs találat a következőre: „{query}”.",
+        "error": "A memóriakeresés sikertelen: {message}",
+        "retry": "Újrapróbálás",
+        "gatewayUpdateRequired": "Frissítsd a Gatewayt a memóriakereséshez.",
+        "hybridSearch": "hibrid keresés",
+        "keywordSearch": "kulcsszavas keresés",
+        "lineRange": "{start}–{end}. sor",
+        "score": "pontszám: {score}",
+        "sourceMemory": "memória",
+        "sourceSessions": "munkamenetek",
+        "fileLoading": "A teljes memóriafájl betöltése…",
+        "fileError": "Nem sikerült betölteni ezt a memóriafájlt: {message}",
+        "fileUnsupported": "Ez a memóriafájl nem jeleníthető meg szövegként."
+      },
+      "overview": {
+        "hero": {
+          "awake": "A memória ébren van",
+          "waking": "Memória ébresztése…",
+          "hibernating": "A memória hibernálva van",
+          "needsAttention": "A memória beavatkozást igényel",
+          "unavailable": "A memória nem érhető el",
+          "noSearchRuntime": "A gazdagép memóriakeresése nem érhető el",
+          "noSearchRuntimeDescription": "A(z) {engine} nem biztosít futtatókörnyezetet a gazdagép memóriakereséséhez. Más memóriaintegrációk ettől függetlenül működhetnek.",
+          "activeDescription": "{engine} · {mode}",
+          "loadingDescription": "Az ügynök memóriamotorjának és álomciklusának ellenőrzése.",
+          "offDescription": "Válassz egy memóriamotort a Beállításokban az ébresztéshez.",
+          "disabledDescription": "A kiválasztott memóriamotor ki van kapcsolva. Kapcsold be újra a Beállításokban.",
+          "gatewayOffline": "A Gateway offline állapotban van, ezért a memóriastátusz nem érhető el.",
+          "hybridSearch": "hibrid keresés",
+          "keywordSearch": "kulcsszavas keresés (beágyazások nélkül)",
+          "openSettings": "Beállítások megnyitása",
+          "retry": "Újrapróbálás",
+          "refresh": "Állapot frissítése"
+        },
+        "schedule": {
+          "title": "Alvási ütemezés",
+          "sweep": "Tisztítás",
+          "guide": "Útmutató",
+          "nextRun": "következő: {time}",
+          "lastRun": "utolsó: {time}",
+          "notScheduled": "Nincs ütemezve",
+          "learnMore": "Hogyan működik az álmodás?"
+        },
+        "activity": {
+          "title": "Aktivitás",
+          "promoted": "Előléptetve",
+          "promotedValue": "ma: {today} · összesen: {total}",
+          "shortTermCount": "Előléptetésre vár",
+          "phaseHitCount": "Fázisjelek",
+          "phaseHitValue": "{light} felületes · {rem} REM"
+        },
+        "health": {
+          "provider": "Szolgáltató",
+          "embeddings": "Beágyazások",
+          "runtime": "Beágyazási futtatókörnyezet",
+          "healthy": "Kész",
+          "unavailable": "Nem érhető el",
+          "notChecked": "Nincs legutóbbi ellenőrzés",
+          "notCheckedDescription": "Az eredmények 30 másodperc után lejárnak. Kattints a Tesztelés gombra a felkészültség ellenőrzéséhez.",
+          "checking": "Ellenőrzés…",
+          "test": "Tesztelés",
+          "testing": "Tesztelés…"
+        }
+      },
+      "dreaming": {
+        "phases": {
+          "light": {
+            "title": "Könnyű fázis"
+          },
+          "deep": {
+            "title": "Mély fázis"
+          },
+          "rem": {
+            "title": "REM fázis"
+          }
+        }
+      }
+    }
   }
 }
