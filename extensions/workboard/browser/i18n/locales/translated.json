@@ -11946,7 +11946,9 @@
       "close": "Bezárás",
       "create": "Létrehozás",
       "na": "n/a",
-      "save": "Mentés"
+      "save": "Mentés",
+      "back": "Vissza",
+      "undo": "Visszavonás"
     },
     "sessionsView": {
       "statusQueued": "Sorban áll"
@@ -12034,7 +12036,9 @@
         "openBoard": "Tábla megnyitása",
         "statusCounts": "Kártyák állapot szerint",
         "cardCount": "{count} kártya",
-        "noActiveCards": "Nincsenek kész vagy futó kártyák."
+        "noActiveCards": "Nincsenek kész vagy futó kártyák.",
+        "summaryLabel": "Workboard-összegzés",
+        "cardLabel": "Workboard-kártya"
       },
       "status": {
         "triage": "Osztályozás",
@@ -12103,7 +12107,49 @@
           "orange": "Narancssárga",
           "pink": "Rózsaszín",
           "cyan": "Ciánkék"
-        }
+        },
+        "moving": "Áthelyezés…",
+        "loadedCount": "{count} / {total} munkamenet megjelenítve",
+        "editColumn": "Oszlop szerkesztése",
+        "position": "Pozíció",
+        "requiredLabel": "Add meg az oszlop címkéjét.",
+        "requiredDescription": "Adj meg egy leírást.",
+        "unmatched": "Nem besorolt munkamenetek",
+        "unmatchedHint": "A munkamenetek ide kerülnek, ha egyik oszlopszabály sem illeszkedik rájuk.",
+        "changeFallbackFirst": "Ennek eltávolítása előtt válassz egy másik oszlopot a nem besorolt munkamenetekhez.",
+        "scope": {
+          "legend": "Ezen a táblán is jelenjen meg",
+          "subagents": "Alügynök-munkamenetek",
+          "home": "Kezdőlapi munkamenetek",
+          "automation": "Automatizálási és rendszermunkamenetek",
+          "archived": "Archivált munkamenetek",
+          "advanced": "Speciális",
+          "title": "Megjelenítendő munkamenetek",
+          "group": "Csoport",
+          "anyGroup": "Bármely csoport",
+          "noGroup": "Nincs csoport",
+          "project": "Projekt",
+          "anyProject": "Bármely projekt",
+          "titleContains": "A cím tartalmazza",
+          "choicesUnavailable": "Nem sikerült betölteni az összes csoportot és projektet.",
+          "which": "Beleértve",
+          "anySession": "Minden egyező munkamenet",
+          "pickedSessions": "Csak a kiválasztott munkamenetek",
+          "pickedList": "Kiválasztott munkamenetek",
+          "addSession": "Munkamenet hozzáadása",
+          "removeSession": "{name} eltávolítása",
+          "nonePicked": "Nincs kiválasztva munkamenet. A tábla üres marad, amíg hozzá nem adsz egyet.",
+          "help": "A munkameneteknek minden szűrőnek meg kell felelniük.",
+          "pickedCount": "{count} kiválasztva",
+          "nonePickedShort": "Nincs kiválasztva munkamenet",
+          "summaryLabel": "Tábla szűrői: {filters}",
+          "edit": "Szűrők szerkesztése",
+          "emptyFiltered": "Egyetlen munkamenet sem felel meg a tábla szűrőinek.",
+          "emptyPicked": "Nincs kiválasztva munkamenet ehhez a táblához.",
+          "pickSessions": "Munkamenetek kiválasztása"
+        },
+        "sessionActions": "Munkamenet-műveletek",
+        "hide": "Elrejtés erről a tábláról"
       },
       "boardName": "Név",
       "boardAppearance": "Tábla megjelenése",
@@ -12349,7 +12395,32 @@
       "eventProtocolViolation": "Protokollsértés",
       "eventArchived": "Archiválva",
       "eventUnarchived": "Archiválás visszavonva",
-      "eventStale": "Inaktív munkamenet"
+      "eventStale": "Inaktív munkamenet",
+      "inactive": "A Workboard nem aktív. Töltsd újra az oldalt.",
+      "unknownError": "Nem sikerült végrehajtani ezt a Workboard-műveletet.",
+      "gatewayUnavailable": "A Workboard nem tudott frissíteni Gateway-kapcsolat nélkül.",
+      "cardResponseMissing": "Nem sikerült megerősíteni a kártya módosítását.",
+      "cardChanged": "A kártya módosult. Frissítsd a Workboardot a legújabb verzióért.",
+      "cardChangedBeforeEdit": "Ez a szerkesztő nem a kártya legújabb verzióját tartalmazza. Mégse, majd nyisd meg újra.",
+      "editConflict": "A kártya módosult, de a Workboard megtartotta a módosításaidat. Ellenőrizd az űrlapot az újbóli mentés előtt.",
+      "scheduledStartBlocked": "Ez a kártya ütemezve van. Az indításhoz várd meg a beütemezett időpontot.",
+      "alreadyStarted": "Ehhez a kártyához már tartozik egy kapcsolt munkamenet. Másik munkamenet indításához töröld a kapcsolatot a Kártya szerkesztése menüpontban.",
+      "sessionCreateFailed": "Nem sikerült megerősíteni, hogy létrejött-e munkamenet ehhez a kártyához.",
+      "stopSessionUnresolved": "Nem található a leállítandó munkamenet. Nyisd meg a Kártya szerkesztése menüpontot a munkamenet-kapcsolat ellenőrzéséhez.",
+      "staleSessionReason": "A kapcsolt munkamenet nem jelzett nemrégiben aktivitást.",
+      "deleteBoardRefused": "A(z) „{name}” törlése sikertelen: {reason}",
+      "linkedSession": "Kapcsolt munkamenet",
+      "untitledSession": "Névtelen munkamenet",
+      "archivedSessionOption": "{name} (archiválva)",
+      "unlinkAutomation": "Leválasztás",
+      "noLinkedAutomation": "Nincs csatolva",
+      "boardUnavailable": "A tábla nem érhető el",
+      "cardUnavailable": "A kártya nem érhető el",
+      "viewAllBoards": "Összes tábla megtekintése",
+      "viewCardBoard": "Tábla megtekintése",
+      "waitingForParent": "Várakozás erre: {parent}",
+      "waitingForParentAndMore": "Várakozás erre: {parent} és még {count} másikra",
+      "emptyBoardsTitle": "Még nincsenek táblák"
     }
   }
 }

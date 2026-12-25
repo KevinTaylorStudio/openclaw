@@ -821,7 +821,9 @@
         "subtitle": "Kapcsold össze a WhatsApp Webet, és kövesd a kapcsolat állapotát.",
         "phoneNumber": "Telefonszám",
         "logoutConfirmTitle": "Kijelentkezel a(z) {accountId} WhatsApp-fiókból?",
-        "logoutConfirmMessage": "A(z) {accountId} fiókból való kijelentkezés leállítja a figyelőt, és törli a mentett hitelesítő adatokat."
+        "logoutConfirmMessage": "A(z) {accountId} fiókból való kijelentkezés leállítja a figyelőt, és törli a mentett hitelesítő adatokat.",
+        "waitingForScan": "Várakozás a beolvasásra. A kód automatikusan frissül.",
+        "logoutNamedTitle": "Kijelentkezel a(z) {name} fiókból a WhatsAppon?"
       }
     }
   }

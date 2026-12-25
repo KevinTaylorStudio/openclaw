@@ -1846,5 +1846,89 @@
         "guestsOff": "El mode de convidat està desactivat. Només els mantenidors de la llista de permesos reben respostes."
       }
     }
+  },
+  "hu": {
+    "xReplies": {
+      "title": "X-válaszok",
+      "subtitle": "Válaszd ki, kinek az említéseire válaszolhat nyilvánosan az ügynök.",
+      "refresh": "Frissítés",
+      "disconnected": "Csatlakozz a Gateway-hez az X-válaszok kezeléséhez.",
+      "adminRequired": "Adminisztrátori hozzáférés szükséges az X-válaszok kezeléséhez.",
+      "xAccount": "X-fiók",
+      "selectAccount": "Válassz egy fiókot",
+      "accountOption": "{account} ({accountId})",
+      "addByHandle": "Hozzáadás X-azonosító alapján",
+      "handlePlaceholder": "@azonosito",
+      "addAccount": "Fiók hozzáadása",
+      "lookupHint": "Egy X-azonosító lekérdezése 0,01 dollárba kerül. A konfigurációs fájlból származó bejegyzések itt csak olvashatók.",
+      "updating": "X-válaszok frissítése",
+      "errors": {
+        "request": "Nem sikerült az X-válaszok kezelése.",
+        "list": "Nem sikerült betölteni az X-válaszokat. Próbáld újra a Frissítés gombbal.",
+        "add": "Nem sikerült megerősíteni, hogy az OpenClaw hozzáadta az X-fiókot. Ellenőrizd a Frissítés gombbal.",
+        "remove": "Nem sikerült megerősíteni, hogy az OpenClaw eltávolította a tárolt bejegyzést. Ellenőrizd a Frissítés gombbal.",
+        "guests": "Nem sikerült megerősíteni, hogy az OpenClaw módosította a vendég módot. Ellenőrizd a Frissítés gombbal.",
+        "handleRequired": "Az OpenClaw nem adta hozzá a fiókot. Adj meg egy legfeljebb 15 betűből, számból vagy aláhúzásjelből álló X-azonosítót.",
+        "budget": "Ez a lekérdezés túllépné az X API költségkeretét. Kattints a Frissítés gombra {time} után a keret ellenőrzéséhez."
+      },
+      "notices": {
+        "added": "Fiók hozzáadva. Az említéseire mostantól érkezhetnek válaszok.",
+        "removed": "Mentett bejegyzés eltávolítva. A többi engedélyezési lista forrás továbbra is érvényes.",
+        "guestsBlocked": "A vendég mód be van kapcsolva, de a vendégek még nem kaphatnak válaszokat. Ellenőrizd a beállítási üzenetet a Vendég mód alatt.",
+        "guestsOn": "A vendég mód be van kapcsolva. A vendégválaszok a beállított repository-korlátozásokat és limiteket használják.",
+        "guestsOff": "A vendég mód ki van kapcsolva. Csak a karbantartók kaphatnak válaszokat."
+      },
+      "guests": {
+        "title": "Vendég mód",
+        "subtitle": "Bárki feltehet kérdéseket az OpenClaw repositoryval kapcsolatban.",
+        "on": "Bekapcsolva",
+        "off": "Kikapcsolva",
+        "perGuestLimit": "Említések száma vendégenként, UTC naponként",
+        "admittedToday": "Ma engedélyezve",
+        "rateLimitedToday": "Ma korlátozva (rate limit)",
+        "hint": "A kiválasztott X-fiókra vonatkozik. A vendégek a repositoryval kapcsolatos válaszokat kapnak annak ügynökétől és rejtett alügynökeitől. Nem írhatnak, nem futtathatnak parancsokat, nem nyithatnak látható munkameneteket, és nem használhatnak más ügynököket. A karbantartók megtartják a szokásos hozzáférésüket.",
+        "docsLink": "Vendégbeállítások és korlátok"
+      },
+      "spend": {
+        "label": "X API-költés",
+        "today": "Ma (UTC)",
+        "cycle": "Számlázási ciklus {date} óta",
+        "exhausted": "Az X API-keret korlátozza a fizetős kéréseket. A keret ellenőrzéséhez válassza a Frissítés lehetőséget {time} után."
+      },
+      "allowlist": {
+        "account": "Fiók",
+        "source": "Forrás",
+        "addedBy": "Hozzáadta",
+        "actions": "Műveletek",
+        "configAndStored": "Konfigurációs fájl + tárolt",
+        "config": "Konfigurációs fájl",
+        "stored": "Tárolt",
+        "remove": "Eltávolítás",
+        "removeLabel": "Tárolt bejegyzés eltávolítása a következőhöz: {account}",
+        "readOnly": "Csak olvasható",
+        "empty": "Még nincsenek manuális bejegyzések. Adj hozzá egy fiókot az X-azonosítójával."
+      },
+      "github": {
+        "title": "GitHubról",
+        "verifiedThrough": "Ellenőrizve a következőn keresztül: {repo}. Az engedélyezéshez add hozzá az X-azonosítódat a GitHub-profilodhoz.",
+        "profileSetup": "Profilbeállítás",
+        "stale": "A GitHub-ellenőrzés nem naprakész.",
+        "neverSynced": "Még nem történt sikeres szinkronizálás.",
+        "lastSync": "Utolsó sikeres szinkronizálás: {time}.",
+        "lastGoodSetActive": "A legutóbbi helyes állapot marad aktív.",
+        "readOnly": "A bejegyzések automatikusan frissülnek, és itt csak olvashatók.",
+        "unresolved": "Nem található az X-en: {handles}. Ellenőrizd, hogy az X-azonosítók helyesek-e ezeken a GitHub-profilokon.",
+        "xAccount": "X-fiók",
+        "githubAccount": "GitHub-fiók",
+        "permission": "Engedély",
+        "lastSyncColumn": "Utolsó szinkronizálás",
+        "empty": "Még nincsenek GitHub-alapú fiókok."
+      },
+      "footer": {
+        "guestsBlocked": "A vendégek még nem kaphatnak válaszokat. Ellenőrizd a Vendég módot a hiányzó beállításokért.",
+        "guestsOn": "Az engedélyezési listán szereplő felhasználók karbantartók. A többi felhasználó korlátozott vendégválaszokat kap.",
+        "guestsOff": "A Vendég mód ki van kapcsolva. Csak az engedélyezési listán szereplő karbantartók kapnak válaszokat."
+      }
+    }
   }
 }

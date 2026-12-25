@@ -1700,7 +1700,11 @@
         "sourceSessions": "munkamenetek",
         "fileLoading": "A teljes memóriafájl betöltése…",
         "fileError": "Nem sikerült betölteni ezt a memóriafájlt: {message}",
-        "fileUnsupported": "Ez a memóriafájl nem jeleníthető meg szövegként."
+        "fileUnsupported": "Ez a memóriafájl nem jeleníthető meg szövegként.",
+        "searchFailed": "Nem sikerült a memóriák keresése.",
+        "fileOpenFailed": "Nem sikerült megnyitni ezt a memóriafájlt.",
+        "fileNotFound": "Ez a memóriafájl nem érhető el az előnézethez.",
+        "fileTooLarge": "Ez a memóriafájl túl nagy az előnézethez."
       },
       "overview": {
         "hero": {

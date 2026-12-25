@@ -1938,8 +1938,18 @@
           "published": "Profil közzétéve a relayeken.",
           "importFailed": "A profil importálása sikertelen",
           "importedFromRelays": "Profil importálva a relékről. Ellenőrizd és tedd közzé.",
-          "imported": "Profil importálva. Ellenőrizd és tedd közzé."
-        }
+          "imported": "Profil importálva. Ellenőrizd és tedd közzé.",
+          "saveTimedOut": "Nem sikerült megerősíteni, hogy az OpenClaw elmentette-e a profilt.",
+          "importTimedOut": "Nem sikerült megerősíteni, hogy az OpenClaw importálta-e a profilt.",
+          "validationFailed": "Nem sikerült menteni a profilt. Ellenőrizd a profilmezőket.",
+          "rateLimited": "Túl sok profilfrissítés. Várj egy percet, mielőtt újra próbálkozol."
+        },
+        "publicKey": "Nyilvános kulcs",
+        "saveAndPublish": "Mentés és közzététel",
+        "importFromRelays": "Importálás relay-ekből",
+        "showAdvanced": "Speciális megjelenítése",
+        "hideAdvanced": "Speciális elrejtése",
+        "nip05": "NIP-05"
       }
     }
   }
