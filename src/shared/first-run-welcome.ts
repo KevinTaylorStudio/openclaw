@@ -284,6 +284,18 @@ const welcomeCopy = {
       "També pots connectar aplicacions com Gmail i Google Calendar amb connectors de tercers.",
     invitation: "Si prefereixes ometre la instal·lació, en què t’agradaria que t’ajudés?",
   },
+  hu: {
+    title: "Üdv az OpenClaw-ban",
+    intro:
+      "Szia, {name} vagyok, az OpenClaw-ügynököd. Segíthetek közvetlenül, vagy létrehozhatok neked más ügynököket.",
+    fallback:
+      "A ClawHubon keresztül olyan alkalmazásokat kapcsolhatsz be, mint a Notion, a Granola és a Dropbox. Bármire van szükséged, csak kérd meg, hogy telepítsem a bővítményt.",
+    question: "Miben segíthetek?",
+    matching: "A Maceden már meglévő néhány alkalmazással tudok dolgozni:",
+    secondary:
+      "Harmadik féltől származó bővítményekkel olyan alkalmazásokat is bekapcsolhatsz, mint a Gmail és a Google Naptár.",
+    invitation: "Ha inkább kihagynád a telepítést, miben segíthetek?",
+  },
 } satisfies Record<Locale, FirstRunWelcomeCopy>;
 
 export const MOLTY_IDENTITY = {
