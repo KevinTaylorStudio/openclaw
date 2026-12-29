@@ -1934,5 +1934,93 @@
         "modelWeekly": "{models} setmanal"
       }
     }
+  },
+  "hu": {
+    "common": {
+      "refresh": "Frissítés"
+    },
+    "clawrouter": {
+      "pool": {
+        "subtitle": "Előfizetési tartalék, modell-hozzáférés és forgalom a beállított szabályzat alapján.",
+        "disconnected": "Csatlakozz a Gateway-hez a ClawRouter pool megtekintéséhez.",
+        "readAccessRequired": "A ClawRouter pool megtekintéséhez olvasási hozzáférés szükséges.",
+        "loadFailed": "Nem sikerült betölteni a ClawRouter poolt. Próbáld újra a Frissítés gombbal.",
+        "notLoaded": "Frissíts a pool állapotának betöltéséhez.",
+        "loading": "Pool állapotának betöltése",
+        "refreshing": "Frissítés",
+        "observed": "Észlelve: {date}",
+        "observedWithPolicy": "Észlelve: {date} · Szabályzat: {policy}"
+      },
+      "values": {
+        "notReported": "Nincs jelentve",
+        "enabled": "Bekapcsolva",
+        "disabled": "Kikapcsolva",
+        "enabledNotReported": "Bekapcsolt állapot nincs jelentve",
+        "percent": "{value}%",
+        "percentFree": "{value}% szabad",
+        "minorUnits": "{amount} váltópénzegység",
+        "minorUnitsWithCurrency": "{amount} váltópénzegység ({currency})"
+      },
+      "summary": {
+        "title": "Pool összegzése",
+        "subscriptions": "Előfizetések",
+        "routingStrategy": "Irányítási stratégia",
+        "includedQuotaReserve": "Foglalt kvótatartalék",
+        "environmentFallback": "Környezeti tartalékmegoldás",
+        "paidFallbackRequests": "Fizetős tartalék kérések",
+        "paidFallbackValue": "Fizetős tartalék értéke",
+        "paidFallbackHint": "A fizetős tartalék összesíti az API-kulcsos és környezeti sávokat, beleértve a közvetlen fizetős forgalmat is. Az értékek API-egyenértékű USD-ben értendők.",
+        "modelsTitle": "Engedélyezett modellek és mozgástér",
+        "modelsHint": "A ClawRouter által jelentett jogosultság magában foglalja a kvótatartalékokat és a hitelesítő adatok állapotát.",
+        "modelHeadroom": "Mozgástérrel rendelkező előfizetések: {count}",
+        "modelHeadroomWithUnknown": "Mozgástérrel rendelkező előfizetések: {count} · Ismeretlen: {unknown}",
+        "noModels": "Ehhez az irányelvhez nincsenek jelentett engedélyezett modellek.",
+        "trafficTitle": "Készletforgalom",
+        "trafficTitleWithDays": "Készletforgalom · elmúlt {days} nap",
+        "trafficHint": "A fizetős tartalék a jelentett sávja szerint jelenik meg. Az API-egyenértékű értékek USD-ben értendők.",
+        "unspecifiedLane": "Nem meghatározott sáv",
+        "noTraffic": "Nincs jelentett forgalom.",
+        "grantsTitle": "Előfizetések és jogosultságok",
+        "noGrants": "Ehhez az irányelvhez nincsenek jelentett előfizetések."
+      },
+      "traffic": {
+        "requests": "Kérések",
+        "inputTokens": "Bemeneti tokenek",
+        "outputTokens": "Kimeneti tokenek",
+        "cacheReadTokens": "Gyorsítótárból olvasott tokenek",
+        "cacheWriteTokens": "Gyorsítótárba írt tokenek",
+        "apiValue": "API-egyenértékű érték"
+      },
+      "grant": {
+        "account": "Fiók",
+        "plan": "Díjcsomag",
+        "credential": "Hitelesítő adat",
+        "subscription": "Előfizetés",
+        "rateLimitTier": "Sebességkorlát-szint",
+        "lastSelected": "Utoljára kiválasztva",
+        "quotaLabel": "Előfizetési kvótaidőszakok",
+        "quotaTitle": "Rendelkezésre álló kvóta",
+        "quotaRemaining": "{window} kvóta van hátra",
+        "allModels": "Összes modell",
+        "modelScopeNotReported": "A modell hatóköre nincs megadva",
+        "resets": "Visszaáll ekkor: {date}",
+        "noQuotaWindows": "Nincsenek kvótaidőszakok megadva.",
+        "extraUsage": "További használat",
+        "extraUsageSpend": "{used} felhasználva / {limit} havi korlát",
+        "spendLimitReached": "Költési korlát elérve",
+        "eligibilityLabel": "Modellenkénti jogosultság",
+        "eligibilityTitle": "Modelljogosultság",
+        "noModels": "Nincsenek jelentett engedélyezett modellek.",
+        "trafficLabel": "Előfizetési forgalom",
+        "trafficTitle": "Forgalom",
+        "selections": "Kiválasztások: {count}. Az API-egyenértékű érték nem előfizetési díj."
+      },
+      "windows": {
+        "fallback": "Kvótaidőszak",
+        "fiveHour": "5 órás",
+        "weekly": "Heti",
+        "modelWeekly": "{models} heti"
+      }
+    }
   }
 }

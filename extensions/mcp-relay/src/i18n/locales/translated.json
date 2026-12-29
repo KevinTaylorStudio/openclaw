@@ -1516,5 +1516,74 @@
         "returnToApp": "OpenClaw no t'ha pogut tornar a {app}."
       }
     }
+  },
+  "hu": {
+    "mcpRelay": {
+      "connectedApps": {
+        "title": "Csatlakoztatott alkalmazások",
+        "subtitle": "A Gatewayhez az MCP-relén keresztül csatlakoztatott alkalmazások kezelése.",
+        "refresh": "Frissítés",
+        "loading": "Csatlakoztatott alkalmazások betöltése",
+        "connectGateway": "Csatlakozz a Gatewayhez a csatlakoztatott alkalmazások kezeléséhez.",
+        "readRequired": "A csatlakoztatott alkalmazások megtekintéséhez olvasási engedély szükséges.",
+        "allApps": "Minden csatlakoztatott alkalmazás",
+        "appsConnectedAs": "Csatlakoztatott alkalmazások mint {principal}",
+        "emptyTitle": "Még nincsenek csatlakoztatott alkalmazások",
+        "emptyBody": "Jelentkezz be a Gatewayjel egy alkalmazásból, vagy párosíts egyszer használatos kóddal.",
+        "emptyNoPair": "Nincs jogosultságod alkalmazások csatlakoztatására. Kérj hozzáférést a Gateway adminisztrátorától.",
+        "gatewayOwner": "Gateway-tulajdonos",
+        "anotherPerson": "Másvalaki",
+        "grantSummary": "{principal} · {access}",
+        "lastUsed": "Utoljára használva: {time}",
+        "notUsedYet": "Csatlakoztatva: {time} · Még nincs használva",
+        "revoke": "Visszavonás",
+        "revoked": "{app} visszavonva. Az MCP és beágyazott UI-hozzáférése megszűnt.",
+        "revokeHint": "Egy alkalmazás visszavonásával megszűnik az MCP és a beágyazott UI-hozzáférése. Csatlakoztasd újra az alkalmazást a hozzáférés ismételt megadásához."
+      },
+      "access": {
+        "legend": "Alkalmazáshozzáférés",
+        "admin": "Teljes hozzáférés, adminisztrációval együtt",
+        "fullRole": "Teljes szerepkör-hozzáférés",
+        "readWrite": "Írás és olvasás",
+        "readOnly": "Csak olvasás",
+        "readWriteDetail": "Munkamenetek megtekintése, csevegési előzmények olvasása és üzenetek küldése a hozzáféréseden belül.",
+        "readOnlyDetail": "Munkamenetek megtekintése és csevegési előzmények olvasása a hozzáféréseden belül.",
+        "adminDetail": "Tartalmazza a Gateway-adminisztrációt és a jóváhagyásokat. Csak olyan alkalmazásnak engedélyezd, amelyben megbízol ezekkel a műveletekkel kapcsolatban.",
+        "fullRoleDetail": "Tartalmazza a szerepköröd által jelenleg engedélyezett összes jogosultságot."
+      },
+      "consent": {
+        "connectionRequest": "Csatlakozási kérelem",
+        "connectGateway": "Másik Gateway csatlakoztatása",
+        "title": "Csatlakoztatod a következőt: {app}?",
+        "approvingAs": "Jóváhagyás mint",
+        "returnsTo": "Visszatérés ide:",
+        "expires": "A kérelem lejár",
+        "hint": "Az alkalmazás csak a megadott hozzáférésen és a jelenlegi Gateway-jogosultságaidon belül járhat el. A relay láthatja az átvitel alatt lévő tartalmat.",
+        "allow": "Engedélyezés",
+        "deny": "Elutasítás",
+        "notAllowed": "Nincs jogosultságod jóváhagyni ezt a csatlakozási kérelmet."
+      },
+      "pairing": {
+        "title": "Párosítás kóddal",
+        "description": "Alkalmazás csatlakoztatása mint {principal}.",
+        "enterCode": "Add meg ezt az egyszer használatos kódot az alkalmazás csatlakozási oldalán.",
+        "expires": "Lejárat: {time}. Tartsd titokban ezt a kódot.",
+        "mcpUrl": "MCP URL:",
+        "create": "Párosítási kód létrehozása",
+        "creating": "Kód létrehozása folyamatban",
+        "done": "Kész",
+        "cancel": "Mégse"
+      },
+      "errors": {
+        "load": "Nem sikerült betölteni a csatlakoztatott alkalmazásokat. Válaszd a Frissítés lehetőséget a lista frissítéséhez.",
+        "loadRequest": "Nem sikerült betölteni a csatlakozási kérelmet. Válaszd a Frissítés lehetőséget az újrapróbáláshoz.",
+        "requestMissing": "Ez a csatlakozási kérelem nem érhető el. Indíts új kapcsolatot az alkalmazásból.",
+        "approve": "Az OpenClaw nem tudta megerősíteni, hogy jóváhagyta az alábbi alkalmazás csatlakozási kérelmét: {app}.",
+        "deny": "Az OpenClaw nem tudta megerősíteni, hogy elutasította az alábbi alkalmazás csatlakozási kérelmét: {app}.",
+        "revoke": "Az OpenClaw nem tudta megerősíteni a kapcsolat eltávolítását ehhez az alkalmazáshoz: {app}. Válaszd a Frissítés lehetőséget a lista ellenőrzéséhez.",
+        "pair": "Nem sikerült párosítási kódot kérni. Válaszd a Párosítási kód létrehozása lehetőséget az újrapróbáláshoz.",
+        "returnToApp": "Az OpenClaw elfogadta a választásodat, de nem tudott visszairányítani ide: {app}."
+      }
+    }
   }
 }
