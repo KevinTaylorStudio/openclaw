@@ -194,6 +194,7 @@ jobs:
             fa,
             ru,
             sv,
+            hu,
           ]
     runs-on: ubuntu-latest
     name: Refresh native ${{ matrix.locale }}

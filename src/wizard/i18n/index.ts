@@ -1,4 +1,5 @@
 import { en } from "./locales/en.js";
+import { hu } from "./locales/hu.js";
 import { zh_CN } from "./locales/zh-CN.js";
 import { zh_TW } from "./locales/zh-TW.js";
 import type {
@@ -14,6 +15,7 @@ export type SetupTranslator = (key: string, params?: WizardI18nParams) => string
 
 const LOCALES: Record<WizardLocale, WizardTranslationMap> = {
   en,
+  hu,
   "zh-CN": zh_CN,
   "zh-TW": zh_TW,
 };
@@ -33,6 +35,9 @@ export function resolveWizardLocale(value: string | undefined): WizardLocale {
   const lower = normalized.toLowerCase();
   if (lower === "en" || lower.startsWith("en-")) {
     return "en";
+  }
+  if (lower === "hu" || lower.startsWith("hu-")) {
+    return "hu";
   }
   if (lower === "zh-tw" || lower === "zh-hk" || lower === "zh-mo" || lower.includes("hant")) {
     return "zh-TW";

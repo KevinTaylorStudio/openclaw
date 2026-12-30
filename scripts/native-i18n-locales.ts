@@ -20,4 +20,5 @@ export const NATIVE_I18N_LOCALES = [
   "fa",
   "ru",
   "sv",
+  "hu",
 ] as const;

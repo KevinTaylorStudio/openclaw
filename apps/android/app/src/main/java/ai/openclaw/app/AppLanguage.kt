@@ -23,6 +23,7 @@ internal enum class AppLanguage(
   Persian(languageTag = "fa", displayName = "فارسی"),
   French(languageTag = "fr", displayName = "Français"),
   Hindi(languageTag = "hi", displayName = "हिन्दी"),
+  Hungarian(languageTag = "hu", displayName = "Magyar"),
   Indonesian(languageTag = "id", displayName = "Bahasa Indonesia"),
   Italian(languageTag = "it", displayName = "Italiano"),
   Japanese(languageTag = "ja", displayName = "日本語"),

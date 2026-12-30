@@ -1,0 +1,4 @@
+/* OpenClaw source: "OpenClaw connects this Apple Watch directly to your Gateway on trusted local networks." */
+"NSLocalNetworkUsageDescription" = "Az OpenClaw megbízható helyi hálózatokon közvetlenül kapcsolja ezt az Apple Watchot a Gatewayhez.";
+/* OpenClaw source: "OpenClaw uses the microphone for voice conversations you start on Apple Watch." */
+"NSMicrophoneUsageDescription" = "Az OpenClaw a mikrofont az Apple Watchon indított hangbeszélgetésekhez használja.";

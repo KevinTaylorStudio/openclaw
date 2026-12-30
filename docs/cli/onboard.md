@@ -200,7 +200,7 @@ To reset without starting onboarding, use [`openclaw reset`](/cli/reset).
 
 ## Locale
 
-Interactive onboarding supports `en`, `zh-CN`, and `zh-TW`. It uses the first value set in
+Interactive onboarding supports `en`, `hu`, `zh-CN`, and `zh-TW`. It uses the first value set in
 `OPENCLAW_LOCALE`, `LC_ALL`, `LC_MESSAGES`, then `LANG`, and falls back to English.
 
 ```bash

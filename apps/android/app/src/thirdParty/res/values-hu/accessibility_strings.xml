@@ -1,0 +1,6 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="accessibility_service_label" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw felhasználói felület vezérlése"</string>
+    <string name="accessibility_service_summary" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Fejlesztői felület megfigyelése és vezérlése"</string>
+    <string name="accessibility_service_description" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Lehetővé teszi a külső fejlesztésű OpenClaw build számára az aktív alkalmazás vizsgálatát és vezérlését a helyi fejlesztés során."</string>
+    <string name="accessibility_dev_activity_label" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw kisegítő lehetőségek fejlesztő"</string>
+</resources>
