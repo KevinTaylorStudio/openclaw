@@ -45,7 +45,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.operation == 'screenshots' && github.repository == 'openclaw/openclaw'
     permissions:
       contents: read
-    runs-on: xcode-27-xlarge
+    runs-on: blacksmith-16vcpu-ubuntu-2604
     timeout-minutes: 90
     steps:
       - name: Reserve host CPU for screenshots
@@ -54,7 +54,7 @@ jobs:
         run: sudo -n /usr/bin/mdutil -i off /System/Volumes/Data
 
       - name: Checkout screenshot source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -193,7 +193,7 @@ jobs:
       (github.event_name == 'workflow_dispatch' && inputs.operation == 'release'))))
     permissions:
       contents: write
-    runs-on: xcode-27-xlarge
+    runs-on: blacksmith-16vcpu-ubuntu-2604
     timeout-minutes: 360
     environment: ${{ ((github.event_name == 'schedule' && github.event.schedule == '0 7 * * *') || inputs.operation == 'testflight') && 'ios-testflight' || 'ios-store-release' }}
     steps:
@@ -202,7 +202,7 @@ jobs:
         run: sudo -n /usr/bin/mdutil -i off /System/Volumes/Data
 
       - name: Checkout release source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           fetch-depth: 1
@@ -319,7 +319,7 @@ jobs:
           permission-contents: read
 
       - name: Checkout encrypted iOS signing assets
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           repository: openclaw/apps-signing
           ref: main
@@ -447,7 +447,7 @@ jobs:
       always() &&
       github.repository == 'openclaw/openclaw' && github.ref == 'refs/heads/main' &&
       github.event_name == 'schedule' && github.event.schedule == '0 11 * * 1'
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 5
     environment: ios-store-release
     permissions:
@@ -455,7 +455,7 @@ jobs:
       actions: read
     steps:
       - name: Check out trusted notification script
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false

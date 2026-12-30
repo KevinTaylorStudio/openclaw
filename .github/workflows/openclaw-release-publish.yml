@@ -1294,11 +1294,11 @@ jobs:
       attestations: write
       contents: read
       id-token: write
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 20
     steps:
       - name: Checkout trusted Android approval tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           path: .release-harness
@@ -1435,20 +1435,20 @@ jobs:
       attestations: write
       contents: write
       id-token: write
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     # Child waits plus up to one hour each of core visibility and final npm readback.
     timeout-minutes: 270
     environment: npm-release
     steps:
       - name: Checkout release SHA
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ needs.resolve_release_target.outputs.sha }}
           fetch-depth: 1
           persist-credentials: false
 
       - name: Checkout trusted release tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           path: .release-harness
@@ -2603,14 +2603,14 @@ jobs:
     needs: [resolve_release_target, publish]
     if: ${{ !cancelled() && github.repository == 'openclaw/openclaw' && inputs.publish_openclaw_npm && needs.publish.result == 'success' }}
     continue-on-error: true
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 15
     permissions:
       actions: read
       contents: read
     steps:
       - name: Checkout trusted notification tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           fetch-depth: 1
@@ -2758,7 +2758,7 @@ jobs:
     # Approval waits must not hold the Linux updater publication queue.
     needs: [resolve_release_target, publish, publish_docker]
     if: ${{ always() && !inputs.finalize_release_before_docker && needs.resolve_release_target.outputs.prepared_plugins == '' && inputs.publish_openclaw_npm && needs.publish.result == 'success' && needs.publish_docker.result == 'success' }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 10
     environment: npm-release
     permissions: {}
@@ -2783,7 +2783,7 @@ jobs:
     # Prepared releases become visible in the outer button workflow only after
     # this parent reaches an allowed terminal state and ClawHub is verified.
     if: ${{ always() && needs.resolve_release_target.outputs.prepared_plugins == '' && inputs.publish_openclaw_npm && needs.publish.result == 'success' && needs.publish_docker.result == 'success' && (needs.approve_github_release.result == 'success' || (inputs.finalize_release_before_docker && needs.finalize_github_release_before_docker.result == 'success')) }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     concurrency:
       group: linux-app-release-publish
       cancel-in-progress: false
@@ -2795,7 +2795,7 @@ jobs:
       newly_published: ${{ steps.finalize.outputs.newly_published }}
     steps: &finalize_github_release_steps
       - name: Checkout trusted updater publication tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           sparse-checkout: scripts
@@ -2901,7 +2901,7 @@ jobs:
     needs: [publish]
     # Runs beside Docker and GitHub finalization; it gates nothing and only turns the run red.
     if: ${{ always() && needs.publish.outputs.auth_deferred_plugins != '' }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 5
     permissions: {}
     steps:
@@ -2932,7 +2932,7 @@ jobs:
     name: Approve GitHub release before Docker
     needs: [resolve_release_target, publish]
     if: ${{ inputs.finalize_release_before_docker && needs.resolve_release_target.outputs.prepared_plugins == '' && inputs.publish_openclaw_npm && needs.publish.result == 'success' }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 10
     environment: npm-release
     permissions: {}
@@ -2943,7 +2943,7 @@ jobs:
     name: Activate GitHub release before Docker
     needs: [publish, approve_github_release_before_docker]
     if: ${{ inputs.finalize_release_before_docker && needs.publish.result == 'success' && needs.approve_github_release_before_docker.result == 'success' }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     concurrency:
       group: linux-app-release-publish
       cancel-in-progress: false
@@ -2960,13 +2960,13 @@ jobs:
     needs: [finalize_github_release, finalize_github_release_before_docker]
     if: ${{ !cancelled() && github.repository == 'openclaw/openclaw' && inputs.npm_dist_tag == 'extended-stable' && ((needs.finalize_github_release.result == 'success' && needs.finalize_github_release.outputs.newly_published == 'true') || (needs.finalize_github_release_before_docker.result == 'success' && needs.finalize_github_release_before_docker.outputs.newly_published == 'true')) }}
     continue-on-error: true
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 5
     permissions:
       contents: read
     steps:
       - name: Checkout trusted Discord sender
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           sparse-checkout: /scripts/post-tideclaw-discord-message.sh
@@ -3047,14 +3047,14 @@ jobs:
     if: ${{ !cancelled() && needs.finalize_github_release.result == 'success' && inputs.npm_dist_tag != 'extended-stable' && !contains(inputs.tag, '-beta.') }}
     continue-on-error: true
     # App-token minting stays on GitHub-hosted runners.
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 10
     permissions:
       actions: write
       contents: read
     steps:
       - name: Checkout trusted Linux dispatch tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           sparse-checkout: scripts
@@ -3110,13 +3110,13 @@ jobs:
     if: ${{ !cancelled() && needs.finalize_github_release.result == 'success' && ((inputs.npm_dist_tag == 'latest' && !contains(inputs.tag, '-beta.')) || (inputs.npm_dist_tag == 'beta' && contains(inputs.tag, '-beta.'))) }}
     # The detached request owns MSIX publication, not npm or GitHub activation.
     continue-on-error: true
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 10
     permissions:
       contents: read
     steps:
       - name: Checkout trusted Gateway release request tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           sparse-checkout: scripts

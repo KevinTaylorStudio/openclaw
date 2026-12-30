@@ -53,7 +53,7 @@ jobs:
     concurrency:
       group: ${{ github.event_name == 'schedule' && 'security-review-reconcile' || format('security-review-resolve-{0}', github.run_id) }}
       cancel-in-progress: false
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 85
     outputs:
       matrix: ${{ steps.event.outputs.matrix }}
@@ -64,7 +64,7 @@ jobs:
         id: checkout
         continue-on-error: true
         timeout-minutes: 5
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           path: security-review-primary
           persist-credentials: false
@@ -82,7 +82,7 @@ jobs:
         id: checkout_retry
         if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
         timeout-minutes: 5
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           path: security-review-retry
           persist-credentials: false
@@ -118,7 +118,7 @@ jobs:
   reconcile-backlog:
     needs: [resolve, review]
     if: ${{ always() && needs.resolve.outputs.truncated == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 2
     permissions: {}
     steps:
@@ -147,7 +147,7 @@ jobs:
       checks: read
       issues: write
       statuses: write
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 85
     env:
       OPENCLAW_SECURITY_REVIEW_PR_NUMBER: ${{ matrix.pr }}
@@ -160,7 +160,7 @@ jobs:
         id: checkout
         continue-on-error: true
         timeout-minutes: 5
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           path: security-review-primary
           persist-credentials: false
@@ -189,7 +189,7 @@ jobs:
         id: checkout_retry
         if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
         timeout-minutes: 5
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           path: security-review-retry
           persist-credentials: false

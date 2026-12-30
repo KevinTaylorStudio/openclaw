@@ -44,7 +44,7 @@ jobs:
       github.event.workflow_run.path == '.github/workflows/linux-app-release-request.yml' &&
       github.event.workflow_run.head_branch == 'main' &&
       github.event.workflow_run.conclusion == 'success'
-    runs-on: ubuntu-22.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
     permissions:
       contents: read
@@ -137,7 +137,7 @@ jobs:
           PYTHON
 
       - name: Checkout trusted release tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ steps.request.outputs.workflow_sha }}
           path: .release-tooling
@@ -334,7 +334,7 @@ jobs:
     if: ${{ needs.validate_release.outputs.already_published != 'true' }}
     # Oldest supported build base: bundles link against this glibc, so newer
     # runners would silently drop Ubuntu 22.04/Debian 12 users.
-    runs-on: ubuntu-22.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 45
     permissions:
       contents: read
@@ -390,7 +390,7 @@ jobs:
 
       - &checkout_selected_release_tag
         name: Checkout selected tag
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ needs.validate_release.outputs.tag_sha }}
           persist-credentials: false
@@ -403,7 +403,7 @@ jobs:
             --config.enable-pre-post-scripts=true --config.side-effects-cache=true
 
       - name: Checkout trusted Linux packaging tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ needs.validate_release.outputs.tooling_sha }}
           path: .release-tooling
@@ -591,7 +591,7 @@ jobs:
     needs:
       - validate_release
       - build_linux
-    runs-on: ubuntu-22.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     environment: release-signing
     timeout-minutes: 10
     permissions: {}
@@ -685,7 +685,7 @@ jobs:
     name: Build unsigned macOS test bundles
     if: ${{ needs.validate_release.outputs.desktop_test_bundles == 'true' }}
     needs: validate_release
-    runs-on: xcode-27
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 45
     env:
       MACOSX_DEPLOYMENT_TARGET: "13.0"
@@ -765,7 +765,7 @@ jobs:
     name: Build Windows installer
     if: ${{ needs.validate_release.outputs.already_published != 'true' && needs.validate_release.outputs.windows_build == 'true' }}
     needs: validate_release
-    runs-on: windows-2022
+    runs-on: blacksmith-4vcpu-windows-2025
     timeout-minutes: 45
     permissions:
       contents: read
@@ -836,7 +836,7 @@ jobs:
     permissions:
       contents: read
     needs: [validate_release, build_windows]
-    runs-on: windows-2022
+    runs-on: blacksmith-4vcpu-windows-2025
     timeout-minutes: 25
     outputs:
       artifact_id: ${{ needs.build_windows.outputs.unsigned_updater_artifact_id }}
@@ -876,7 +876,7 @@ jobs:
     name: Authenticode-sign Windows installer
     needs: [validate_release, qualify_windows]
     if: ${{ vars.OPENCLAW_RELEASE_WINDOWS_SIGNED == 'true' && needs.qualify_windows.result == 'success' }}
-    runs-on: windows-2025
+    runs-on: blacksmith-4vcpu-windows-2025
     timeout-minutes: 15
     environment: release-signing
     permissions:
@@ -963,7 +963,7 @@ jobs:
       - build_macos
       - qualify_windows
       - sign_windows
-    runs-on: ubuntu-22.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     environment: release-signing
     timeout-minutes: 10
     permissions: {}
@@ -1077,14 +1077,14 @@ jobs:
       group: linux-app-release-publish
       cancel-in-progress: false
       queue: max
-    runs-on: ubuntu-22.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
     permissions:
       actions: read
       contents: read
     steps:
       - name: Checkout trusted Linux updater publication tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ needs.validate_release.outputs.tooling_sha }}
           fetch-depth: 1

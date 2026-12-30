@@ -82,7 +82,7 @@ jobs:
       (github.workflow_ref == 'openclaw/openclaw/.github/workflows/full-release-validation.yml@refs/heads/main' ||
       startsWith(github.workflow_ref, 'openclaw/openclaw/.github/workflows/full-release-validation.yml@refs/heads/release-ci/')) &&
       (inputs.mode == 'decision' || inputs.mode == 'drain') && inputs.runner_label == 'boat'
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 40
     permissions:
       actions: read
@@ -94,7 +94,7 @@ jobs:
       attempt: ${{ github.run_attempt }}
     steps:
       - name: Checkout Boat runner tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -328,7 +328,7 @@ jobs:
     if: >-
       !cancelled() && inputs.source_admitted && inputs.runner_label == 'boat' && needs.provision.result == 'success' &&
       needs.provision.outputs.attempt == format('{0}', github.run_attempt)
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 50
     permissions:
       actions: write
@@ -393,14 +393,14 @@ jobs:
       startsWith(github.workflow_ref, 'openclaw/openclaw/.github/workflows/full-release-validation.yml@refs/heads/release-ci/')) &&
       (inputs.mode == 'decision' || inputs.mode == 'drain') &&
       (needs.provision.outputs.vm != '' || needs.provision.outputs.runner != '')
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 15
     permissions:
       contents: read
     steps:
       - name: Checkout Boat runner tooling
         if: always()
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
