@@ -360,7 +360,7 @@ jobs:
   approve_openclaw_npm_release:
     needs: validate_publish_request
     if: ${{ !inputs.preflight_only && needs.validate_publish_request.result == 'success' && needs.validate_publish_request.outputs.parent_approval != 'receipt' }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     environment: npm-release
     permissions:
       contents: read
@@ -373,7 +373,7 @@ jobs:
     # npm trusted publishing + provenance requires this to stay on ubuntu-latest.
     needs: [validate_publish_request, approve_openclaw_npm_release]
     if: ${{ always() && !cancelled() && !inputs.preflight_only && needs.validate_publish_request.result == 'success' && (needs.approve_openclaw_npm_release.result == 'success' || (needs.approve_openclaw_npm_release.result == 'skipped' && needs.validate_publish_request.outputs.parent_approval == 'receipt')) }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     environment: npm-publish
     permissions:
       actions: read
@@ -401,7 +401,7 @@ jobs:
           fi
 
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: refs/tags/${{ inputs.tag }}
           fetch-depth: 1
@@ -426,7 +426,7 @@ jobs:
           echo "Publishing openclaw@${PACKAGE_VERSION}"
 
       - name: Checkout trusted validation verifier
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           path: trusted-workflow

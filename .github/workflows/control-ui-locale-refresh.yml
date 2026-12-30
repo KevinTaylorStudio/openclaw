@@ -78,7 +78,7 @@ jobs:
     if: >-
       github.repository == 'openclaw/openclaw' &&
       (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main')
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     outputs:
       locales: ${{ steps.base.outputs.locales }}
       sha: ${{ steps.base.outputs.sha }}
@@ -122,10 +122,10 @@ jobs:
     name: Verify generated PR App permissions
     needs: resolve-base
     if: needs.resolve-base.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ needs.resolve-base.outputs.sha }}
           fetch-depth: 1
@@ -223,11 +223,11 @@ jobs:
       max-parallel: 4
       matrix:
         locale: ${{ fromJSON(needs.resolve-base.outputs.locales) }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     name: Refresh ${{ matrix.locale }}
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ needs.resolve-base.outputs.sha }}
           persist-credentials: false
@@ -283,10 +283,10 @@ jobs:
       needs.publisher-preflight.result == 'success' &&
       needs.refresh.result == 'success' &&
       !(github.event_name == 'workflow_dispatch' && inputs.token_preflight_only)
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
@@ -304,7 +304,7 @@ jobs:
       # Full-history transfer can take minutes after Git advertises the branch tip.
       # Reuse that history to refresh main before dependencies or worker admission.
       - name: Refresh canonical main after history download
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0

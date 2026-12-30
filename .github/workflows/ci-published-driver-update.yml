@@ -63,7 +63,7 @@ jobs:
   update:
     name: Published driver update
     if: inputs.shell_installer_ref == ''
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     services:
       postgres:
         image: pgvector/pgvector:pg17@sha256:ac08538c6f8b9904c33c8224c5e5706dbe760aca29db1d096972b4052c22a75d
@@ -82,7 +82,7 @@ jobs:
           # Hosted updates took 401 seconds, with up to 300 seconds of backup cleanup.
           # Reserve 15 seconds for termination and one minute for diagnostics.
           echo "CELL_DEADLINE_EPOCH_SECONDS=$(( $(date +%s) + 1125 ))" >> "$GITHUB_ENV"
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: useblacksmith/checkout@v1 # v7.0.1
         timeout-minutes: 2
         with:
           ref: ${{ github.sha }}
@@ -276,14 +276,14 @@ jobs:
   shell-installer:
     name: npm shell installer / native systemd (${{ matrix.scenario }})
     if: inputs.shell_installer_ref != ''
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     strategy:
       fail-fast: false
       matrix:
         scenario: [snapshots, resident]
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -297,7 +297,7 @@ jobs:
             scripts/lib/standalone-installers.mjs
             scripts/lib/release-version.mjs
           sparse-checkout-cone-mode: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ inputs.shell_installer_ref }}
           persist-credentials: false

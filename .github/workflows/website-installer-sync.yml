@@ -52,7 +52,7 @@ jobs:
   scope:
     name: Select installer platforms
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    runs-on: &linux_runner_ubuntu ubuntu-24.04
+    runs-on: &linux_runner_ubuntu blacksmith-4vcpu-ubuntu-2404
     outputs:
       unix: ${{ steps.scope.outputs.unix }}
       windows: ${{ steps.scope.outputs.windows }}
@@ -61,7 +61,7 @@ jobs:
         id: checkout
         if: github.event_name == 'pull_request'
         continue-on-error: true
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           fetch-depth: 2
@@ -125,7 +125,7 @@ jobs:
     runs-on: *linux_runner_ubuntu
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
       - name: Assemble standalone installers
         if: needs.scope.outputs.unix == 'true'
         run: node scripts/build-installers.mjs
@@ -173,7 +173,7 @@ jobs:
     runs-on: *linux_runner_ubuntu
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
       - name: Assemble standalone installers
         run: node scripts/build-installers.mjs
 
@@ -201,7 +201,7 @@ jobs:
     runs-on: *linux_runner_ubuntu
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
       - name: Assemble standalone installers
         run: node scripts/build-installers.mjs
 
@@ -233,7 +233,7 @@ jobs:
     runs-on: *linux_runner_ubuntu
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
       - name: Assemble standalone installers
         run: node scripts/build-installers.mjs
 
@@ -302,7 +302,7 @@ jobs:
     runs-on: *linux_runner_ubuntu
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
       - name: Assemble standalone installers
         run: node scripts/build-installers.mjs
 
@@ -347,7 +347,7 @@ jobs:
     runs-on: *linux_runner_ubuntu
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
       - name: Assemble standalone installers
         run: node scripts/build-installers.mjs
 
@@ -400,10 +400,10 @@ jobs:
   macos-installer:
     needs: scope
     if: ${{ !cancelled() && needs.scope.result == 'success' && needs.scope.outputs.unix == 'true' }}
-    runs-on: xcode-27
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -441,7 +441,7 @@ jobs:
   windows-installer:
     needs: scope
     if: ${{ !cancelled() && needs.scope.result == 'success' && needs.scope.outputs.windows == 'true' }}
-    runs-on: windows-latest
+    runs-on: blacksmith-4vcpu-windows-2025
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -538,7 +538,7 @@ jobs:
 
       - name: Checkout OpenClaw
         if: env.OPENCLAW_GH_TOKEN != ''
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           path: openclaw
           ref: ${{ github.sha }}
@@ -546,7 +546,7 @@ jobs:
 
       - name: Checkout openclaw.ai
         if: env.OPENCLAW_GH_TOKEN != ''
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           repository: openclaw/openclaw.ai
           ref: main

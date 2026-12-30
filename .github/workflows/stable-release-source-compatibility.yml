@@ -20,7 +20,7 @@ permissions:
 jobs:
   select:
     name: Select stable client source
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
     outputs:
       tag: ${{ steps.source.outputs.tag }}
@@ -29,7 +29,7 @@ jobs:
       TARGET_SHA: ${{ inputs.target_sha }}
       DISPATCH_ID: ${{ inputs.dispatch_id }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -99,7 +99,7 @@ jobs:
     name: Verify stable client compatibility
     needs: [select, ios, android]
     if: always()
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 5
     env:
       RESULTS: ${{ join(needs.*.result, ',') }}
