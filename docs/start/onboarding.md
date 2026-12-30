@@ -177,7 +177,7 @@ with `openclaw configure --section memory`. See
 
 Fixed onboarding copy uses the first nonblank value of `OPENCLAW_LOCALE`,
 `LC_ALL`, `LC_MESSAGES`, and `LANG`, in that order, then falls back to English.
-Supported locales: `en`, `zh-CN`, `zh-TW`.
+Supported locales: `en`, `hu`, `zh-CN`, `zh-TW`.
 
 ```bash
 OPENCLAW_LOCALE=zh-CN openclaw onboard

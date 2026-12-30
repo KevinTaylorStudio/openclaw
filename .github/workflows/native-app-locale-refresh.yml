@@ -194,6 +194,7 @@ jobs:
             fa,
             ru,
             sv,
+            hu,
           ]
     runs-on: blacksmith-4vcpu-ubuntu-2604
     name: Refresh native ${{ matrix.locale }}

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createSetupTranslator, t } from "./index.js";
 import { en } from "./locales/en.js";
+import { hu } from "./locales/hu.js";
 import { zh_CN } from "./locales/zh-CN.js";
 import { zh_TW } from "./locales/zh-TW.js";
 import type { WizardTranslationTree } from "./types.js";
@@ -25,6 +26,7 @@ describe("wizard i18n", () => {
   it.each([
     ["zh_CN.UTF-8", "Gateway 端口"],
     ["zh-HK", "Gateway 連接埠"],
+    ["hu_HU.UTF-8", "Gateway-port"],
     ["en_US.UTF-8", "Gateway port"],
     ["de_DE.UTF-8", "Gateway port"],
   ])("resolves the %s CLI locale through translated setup copy", (locale, expected) => {
@@ -66,6 +68,7 @@ describe("wizard i18n", () => {
   it("keeps shipped locale keys aligned with English", () => {
     const english = collectLeafKeys(en).toSorted();
     for (const [locale, translations] of [
+      ["hu", hu],
       ["zh-CN", zh_CN],
       ["zh-TW", zh_TW],
     ] as const) {

@@ -1,0 +1,7 @@
+<resources>
+    <string-array name="ask_openclaw_query_patterns">
+        <item>"kérdezd meg az OpenClaw-t: %1$s"</item>
+        <item>"mondd meg az OpenClawnak: %1$s"</item>
+        <item>"nyisd meg az OpenClaw-t és kérdezd: %1$s"</item>
+    </string-array>
+</resources>

@@ -457,6 +457,7 @@ android {
         "fa",
         "fr",
         "hi",
+        "hu",
         "in",
         "it",
         "ja",
