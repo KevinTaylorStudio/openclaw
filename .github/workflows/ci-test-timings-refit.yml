@@ -14,13 +14,13 @@ concurrency:
 jobs:
   refit:
     if: github.repository == 'openclaw/openclaw' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 30
     permissions:
       contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
@@ -53,7 +53,7 @@ jobs:
       # Collection dominates elapsed time. Replay and admit against fresh source;
       # the publisher still rejects any relevant changes after this checkout.
       - name: Checkout replay source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: main
           fetch-depth: 0
@@ -76,7 +76,7 @@ jobs:
 
       - name: Checkout fresh replay source
         if: steps.initial.outcome == 'success' && steps.initial.outputs['deferred-reason'] == 'stale-input'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: main
           fetch-depth: 0

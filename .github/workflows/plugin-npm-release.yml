@@ -1406,7 +1406,7 @@ jobs:
     name: Trusted publisher OIDC exchange
     needs: preview_plugins_npm
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.preflight_only && inputs.trusted_publisher_preflight && needs.preview_plugins_npm.outputs.has_selection == 'true' }}
-    runs-on: &linux_runner_ubuntu_latest ubuntu-latest
+    runs-on: &linux_runner_ubuntu_latest blacksmith-4vcpu-ubuntu-2604
     environment: npm-publish
     env:
       PLUGIN_MATRIX: ${{ needs.preview_plugins_npm.outputs.all_matrix }}
@@ -1418,7 +1418,7 @@ jobs:
         uses: openclaw/openclaw/.github/actions/git-owner@88095dc00eef288c3829909d4dc64a9e249fa7ef
 
       - name: Checkout exact preflight source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           persist-credentials: false
           ref: ${{ needs.preview_plugins_npm.outputs.ref_revision }}
@@ -1426,7 +1426,7 @@ jobs:
           filter: blob:none
 
       - name: Checkout trusted OIDC preflight tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           persist-credentials: false
           ref: ${{ github.workflow_sha }}
@@ -1501,7 +1501,7 @@ jobs:
         uses: openclaw/openclaw/.github/actions/git-owner@88095dc00eef288c3829909d4dc64a9e249fa7ef
 
       - name: Checkout trusted publication tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           persist-credentials: false
           ref: ${{ github.workflow_sha }}

@@ -56,7 +56,7 @@ jobs:
   qualify:
     # Composite cache-off inputs do not revoke the runner cache token.
     cache-mode: none
-    runs-on: xcode-27-xlarge
+    runs-on: blacksmith-16vcpu-ubuntu-2604
     timeout-minutes: ${{ inputs.capability_fidelity && 90 || 240 }}
     env:
       TARGET_SHA: ${{ inputs.target_sha || github.sha }}
@@ -108,7 +108,7 @@ jobs:
 
       - name: Checkout exact qualification target
         timeout-minutes: ${{ inputs.capability_fidelity && 5 || 240 }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -161,7 +161,7 @@ jobs:
 
       - name: Checkout independent candidate Gateway
         if: inputs.client_sha != '' && inputs.target_sha != '' && inputs.target_sha != github.sha
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ inputs.target_sha }}
           path: .openclaw/tmp/candidate-gateway
@@ -169,7 +169,7 @@ jobs:
 
       - name: Checkout frozen stable client source
         if: inputs.client_sha != ''
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: refs/tags/${{ inputs.client_release_tag }}
           fetch-tags: false

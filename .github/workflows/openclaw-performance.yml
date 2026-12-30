@@ -1195,7 +1195,7 @@ jobs:
   node_cache_workload:
     name: Prepared workload Node cache controls
     if: ${{ github.event_name == 'workflow_dispatch' && (inputs.mode == 'node-cache-workload-qualification' || inputs.mode == 'node-cache-qualified-measurement') }}
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: ${{ inputs.mode == 'node-cache-qualified-measurement' && 240 || 75 }}
     permissions:
       contents: read
@@ -1239,7 +1239,7 @@ jobs:
 
       - name: Checkout workload control harness
         timeout-minutes: 5
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           path: node-cache-harness
@@ -1248,7 +1248,7 @@ jobs:
 
       - name: Checkout fixed Node cache workload
         timeout-minutes: 5
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: 8cfbac51a27a1195176a3564f6d7cfd7d6994c85
           path: node-cache-workload
@@ -1452,13 +1452,13 @@ jobs:
   node_cache_diagnostics:
     name: Node cache diagnostic qualification
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'node-cache-diagnostics' }}
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 5
     permissions:
       contents: read
     steps:
       - name: Checkout diagnostic helper
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           fetch-depth: 1
@@ -1691,7 +1691,7 @@ jobs:
   ui_worker_pilot:
     name: Control UI worker-count pilot
     if: ${{ github.event_name == 'workflow_dispatch' && github.repository == 'openclaw/openclaw' && inputs.mode == 'ui-worker-pilot' }}
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 60
     permissions:
       contents: read
@@ -1711,7 +1711,7 @@ jobs:
         uses: openclaw/openclaw/.github/actions/git-owner@88095dc00eef288c3829909d4dc64a9e249fa7ef
 
       - name: Checkout exact pilot source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           fetch-depth: 1

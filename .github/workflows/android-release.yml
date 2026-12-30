@@ -54,7 +54,7 @@ env:
 jobs:
   publish_signed_android_apk:
     name: Publish signed Android APK
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 45
     environment: android-release
     env:
@@ -68,7 +68,7 @@ jobs:
       RELEASE_TARGET_SHA: ${{ inputs.release_target_sha }}
     steps:
       - name: Checkout release tag
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: refs/tags/${{ inputs.tag }}
           fetch-depth: 1
@@ -175,7 +175,7 @@ jobs:
 
       - name: Checkout encrypted Android signing assets
         if: ${{ steps.release_source.outputs.fallback_base_tag == '' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           repository: openclaw/apps-signing
           ref: main

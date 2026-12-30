@@ -45,11 +45,11 @@ jobs:
   recover_qualification:
     name: Seal retained qualification
     if: github.repository == 'openclaw/openclaw' && inputs.operation == 'recover-qualification'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 30
     steps:
       - name: Checkout authenticated P recovery owner
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
@@ -78,7 +78,7 @@ jobs:
   prepare:
     name: Start or recover exact npm and ClawHub preparation
     if: github.repository == 'openclaw/openclaw' && inputs.operation == 'prepare'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 10
     permissions:
       actions: write
@@ -87,7 +87,7 @@ jobs:
       request: ${{ steps.dispatch.outputs.request }}
       source_sha: ${{ steps.dispatch.outputs.source_sha }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           fetch-depth: 1
@@ -138,10 +138,10 @@ jobs:
   seal:
     name: Verify and seal prepared publication
     needs: prepare
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
@@ -152,7 +152,7 @@ jobs:
       - name: Setup trusted readiness dependencies
         uses: ./.github/actions/setup-release-verifier
       # Set up trusted tooling before introducing candidate files into the workspace.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ needs.prepare.outputs.source_sha }}
           path: .release-source
@@ -197,14 +197,14 @@ jobs:
   admit_qualification:
     name: Admit frozen candidate qualification
     if: github.repository == 'openclaw/openclaw' && inputs.operation == 'admit-qualification'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 10
     permissions:
       actions: read
       contents: read
     steps:
       - name: Checkout authenticated P admission owner
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false

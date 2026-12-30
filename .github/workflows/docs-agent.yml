@@ -29,7 +29,7 @@ jobs:
         ((github.event.workflow_run.event == 'push' && vars.OPENCLAW_CI_ON_PUSH == 'true' &&
           github.event.workflow_run.actor.login != 'github-actions[bot]') ||
          github.event.workflow_run.event == 'schedule')))
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 5
     outputs:
       allowed: ${{ steps.verify.outputs.allowed }}
@@ -100,13 +100,13 @@ jobs:
     concurrency:
       group: docs-agent-main
       cancel-in-progress: false
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 30
     outputs:
       has_patch: ${{ steps.patch.outputs.has_patch }}
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ needs.verify-ci.outputs.base_sha }}
           fetch-depth: 0
@@ -337,11 +337,11 @@ jobs:
     if: needs.verify-ci.outputs.allowed == 'true' && needs.update-docs.outputs.has_patch == 'true'
     permissions:
       contents: write
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 30
     steps:
       - name: Checkout reviewed main
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ needs.verify-ci.outputs.base_sha }}
           persist-credentials: false

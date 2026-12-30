@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   validate-target:
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 5
     permissions:
       contents: read
@@ -40,7 +40,7 @@ jobs:
           fi
 
       - name: Checkout trusted Android tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           fetch-depth: 1
@@ -49,7 +49,7 @@ jobs:
           path: .mobile-release-tooling
 
       - name: Checkout exact target
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ inputs.target_sha }}
           fetch-depth: 1
@@ -101,7 +101,7 @@ jobs:
 
   diagnose:
     needs: validate-target
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: ${{ inputs.operation == 'screenshots' && 40 || 25 }}
     permissions:
       contents: read
@@ -136,7 +136,7 @@ jobs:
 
       - name: Checkout screenshot source
         if: inputs.operation == 'screenshots'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           # Execute only the revision selected for this workflow, never a separate input revision.
           ref: ${{ github.workflow_sha }}
@@ -154,7 +154,7 @@ jobs:
           git status --short --branch
 
       - name: Checkout trusted Android tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           fetch-depth: 1

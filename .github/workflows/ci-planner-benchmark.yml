@@ -52,7 +52,7 @@ jobs:
     if: >-
       github.event_name == 'pull_request' && github.repository == 'openclaw/openclaw' &&
       github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 40
     defaults:
       run:
@@ -72,7 +72,7 @@ jobs:
           fi
 
       - name: Checkout exact PR head
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           path: harness
@@ -146,7 +146,7 @@ jobs:
 
   measure:
     if: github.event_name == 'workflow_dispatch' && github.repository == 'openclaw/openclaw'
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 60
     defaults:
       run:
@@ -187,7 +187,7 @@ jobs:
           printf 'workload=%s\nworkload_sha=%s\ncase=%s\nrepetitions=%s\n' "$WORKLOAD" "$WORKLOAD_SHA" "$BENCHMARK_CASE" "$REPETITIONS" >> "$GITHUB_OUTPUT"
 
       - name: Checkout measurement harness
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           path: harness
@@ -197,7 +197,7 @@ jobs:
 
       - name: Checkout historical planner workload
         if: ${{ steps.selection.outputs.workload == 'historical' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           repository: openclaw/openclaw
           ref: 79f5aeb133830a1db60b55cff3cf7a617086aa07
@@ -208,7 +208,7 @@ jobs:
 
       - name: Checkout reviewed planner workload
         if: ${{ steps.selection.outputs.workload == 'reviewed' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           repository: openclaw/openclaw
           ref: ba284782cf1705d7e5f1f085b9cdefbb55932af6
@@ -219,7 +219,7 @@ jobs:
 
       - name: Checkout December planner workload
         if: ${{ steps.selection.outputs.workload == 'december-reviewed' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           repository: openclaw/openclaw
           ref: 1b3297c99cd5eb1710aa00fcf0bf9641c5997068

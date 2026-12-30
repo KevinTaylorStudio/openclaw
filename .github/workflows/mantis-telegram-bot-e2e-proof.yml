@@ -45,7 +45,7 @@ concurrency:
 jobs:
   admit_request:
     name: Admit exact requested Telegram behavior proof
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     steps:
       - name: Check maintainer authority and exact PR head
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
@@ -94,7 +94,7 @@ jobs:
               throw new Error("Exact open same-repository PR head required");
             }
       - name: Checkout trusted harness
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
@@ -124,7 +124,7 @@ jobs:
   run_telegram_proof:
     name: Run request-bound Telegram bot proof
     needs: admit_request
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 60
     permissions:
       actions: read
@@ -134,7 +134,7 @@ jobs:
     environment: ${{ inputs.scenario == 'telegram-bot-e2e-proof' && 'qa-live-shared' || '' }}
     steps:
       - name: Checkout trusted harness
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
@@ -238,11 +238,11 @@ jobs:
     name: Finalize request-bound evidence
     needs: [admit_request, run_telegram_proof]
     if: ${{ always() && needs.admit_request.result == 'success' }}
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 15
     steps:
       - name: Checkout trusted finalizer
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
